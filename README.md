@@ -134,3 +134,12 @@ src/
 
 This repository is the **public GitHub repository** linked from the project report for
 the Multi-Page Weather App assignment.
+
+📄 **Project report (5–6 pages, APA 7 citations)** — see the [`report/`](report/) folder:
+
+- [`report/Deepika-Panthee-Weather-App-Report.pdf`](report/Deepika-Panthee-Weather-App-Report.pdf)
+- [`report/Deepika-Panthee-Weather-App-Report.docx`](report/Deepika-Panthee-Weather-App-Report.docx)
+
+The report includes the cover page, introduction, implementation details, results,
+conclusion, screenshots of the source code and application output, and the APA 7
+reference list.

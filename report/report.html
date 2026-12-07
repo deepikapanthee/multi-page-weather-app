@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Multi-Page Weather App — Project Report</title>
+<style>
+  @page { size: Letter; margin: 1in; }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    color: #000;
+    line-height: 1.07;
+    margin: 0;
+  }
+
+  p { margin: 0 0 7pt 0; text-align: justify; }
+
+  h1.level1 {
+    font-size: 14pt;
+    text-align: center;
+    font-weight: bold;
+    margin: 9pt 0 7pt 0;
+  }
+
+  h2.level2 {
+    font-size: 12pt;
+    text-align: left;
+    font-weight: bold;
+    margin: 10pt 0 6pt 0;
+  }
+
+  /* ---------- Cover page ---------- */
+  .cover { text-align: center; page-break-after: always; }
+  .cover .institution { font-size: 13pt; font-weight: bold; letter-spacing: 1px; margin-top: 1.2in; }
+  .cover .course { font-size: 12pt; margin-top: 6pt; }
+  .cover .rule { border-top: 2px solid #000; width: 60%; margin: 24pt auto; }
+  .cover .title { font-size: 22pt; font-weight: bold; margin: 30pt 0 8pt 0; }
+  .cover .subtitle { font-size: 13pt; font-style: italic; margin-bottom: 42pt; }
+  .cover .author { font-size: 14pt; font-weight: bold; margin-bottom: 6pt; }
+  .cover .meta { font-size: 12pt; margin-bottom: 6pt; }
+  .cover .repo { font-size: 11pt; margin-top: 36pt; }
+  .cover .repo a { color: #000; }
+
+  /* ---------- Figures ---------- */
+  figure { margin: 6pt 0 8pt 0; text-align: center; page-break-inside: avoid; }
+  figure img { border: 1px solid #999; max-width: 100%; }
+  figcaption { font-size: 10.5pt; margin-top: 4pt; text-align: center; }
+  figcaption .fignum { font-weight: bold; }
+  figcaption .figtitle { font-style: italic; }
+
+  table.pair { border-collapse: collapse; margin: 0 auto; }
+  table.pair td { vertical-align: top; padding: 0 5pt; border: none; text-align: center; }
+  table.pair img { border: 1px solid #999; width: 3.05in; }
+
+  .w-code  { width: 4.4in; }
+  .w-med   { width: 4.3in; }
+  .w-small { width: 3.6in; }
+
+  /* ---------- Misc blocks ---------- */
+  pre.tree {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.2;
+    background: #f4f4f4;
+    border: 1px solid #bbb;
+    padding: 7pt 9pt;
+    margin: 5pt 0 8pt 0;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  /* ---------- References (APA 7) ---------- */
+  .references p {
+    text-indent: -0.5in;
+    padding-left: 0.5in;
+    margin-bottom: 4pt;
+    text-align: left;
+    line-height: 1.07;
+  }
+  .references .work { font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- ============================ COVER PAGE ============================ -->
+<div class="cover">
+  <p class="institution">[INSTITUTION NAME]</p>
+  <p class="course">[Course Name] &nbsp;&middot;&nbsp; [Course Code] &nbsp;&middot;&nbsp; [Section]</p>
+  <div class="rule"></div>
+  <p class="title">Multi-Page Weather App</p>
+  <p class="subtitle">A Responsive React Application Integrating Client-Side Routing,<br>
+  Asynchronous REST API Data Fetching, and Local Storage Persistence</p>
+  <p class="author">Deepika Panthee</p>
+  <p class="meta">Submitted to: [Instructor Name]</p>
+  <p class="meta">[Assignment / Submission Requirements]</p>
+  <p class="meta">December 7, 2026</p>
+  <p class="repo">
+    Public GitHub repository:<br>
+    <a href="https://github.com/deepikapanthee/multi-page-weather-app">https://github.com/deepikapanthee/multi-page-weather-app</a>
+  </p>
+</div>
+
+<!-- ============================ INTRODUCTION ============================ -->
+<h1 class="level1">Introduction</h1>
+
+<p>
+The Multi-Page Weather App is a responsive, client-side web application built with React
+that demonstrates three core competencies of modern front-end development: single-page
+routing, asynchronous data fetching from third-party REST APIs, and persistent user
+preferences stored in the browser. The application, branded <em>SkyCast</em>, presents a
+live weather dashboard as its home page, a static page describing the application's build
+stack, and an accessible contact form, all sharing one global navigation bar.
+</p>
+
+<p>
+The project was implemented against seven stated requirements: (a) three unique route
+views configured with React Router; (b) a global shared navigation component that switches
+pages without full browser refreshes; (c) an immediate weather fetch for a default city on
+initial mount using a <code>useEffect</code> hook; (d) a controlled dropdown listing at
+least five global cities; (e) an asynchronous <code>fetch()</code> call to a third-party
+REST API whenever a new city is selected; (f) a preference toggle for temperature unit or
+theme; and (g) synchronisation of that preference with the browser's Local Storage so it
+survives refreshes and reboots. React was selected because its component model and hook
+system (React, n.d.) map directly onto these stateful behaviours, while the Vite
+toolchain (Vite, n.d.) supplies a fast development server and production bundler. The
+complete source code is publicly hosted on GitHub at the link on the cover page.
+</p>
+
+<!-- ============================ IMPLEMENTATION ============================ -->
+<h1 class="level1">Implementation Details</h1>
+
+<h2 class="level2">Multi-Page Routing Architecture</h2>
+
+<p>
+Client-side navigation is provided by React Router v6 (React Router, n.d.). The route
+table is declared once in <code>src/App.jsx</code> (Figure 1) and rendered inside a shared
+layout that persists across navigations: a sticky <code>&lt;Navbar&gt;</code> component
+holds <code>&lt;NavLink&gt;</code> elements for the <code>/</code>, <code>/about</code>,
+and <code>/contact</code> routes, so moving between pages updates only the routed subtree
+and the browser never performs a full page reload. A catch-all <code>"*"</code> route
+renders a friendly 404 view. The contact page contains Name, Email, and Message
+<code>&lt;textarea&gt;</code> inputs, each paired with an explicit
+<code>&lt;label htmlFor&gt;</code> element for accessibility; successful submission is
+acknowledged with an inline status message, while the About page documents the build
+stack (Figure 2).
+</p>
+
+<figure>
+  <img class="w-code" src="assets/07-code-routing.png" alt="Source code of App.jsx showing the route table">
+  <figcaption><span class="fignum">Figure 1</span>
+  <span class="figtitle">Route table declared in src/App.jsx</span></figcaption>
+</figure>
+
+<figure>
+  <table class="pair">
+    <tr>
+      <td>
+        <img src="assets/06-contact-success.png" alt="Contact page after form submission">
+        <figcaption><span class="fignum">Figure 2a</span>
+        <span class="figtitle">Contact form submitted</span></figcaption>
+      </td>
+      <td>
+        <img src="assets/04-about.png" alt="About page describing the build stack">
+        <figcaption><span class="fignum">Figure 2b</span>
+        <span class="figtitle">About page</span></figcaption>
+      </td>
+    </tr>
+  </table>
+  <figcaption><span class="fignum">Figure 2</span>
+  <span class="figtitle">Contact and About routes reached through the shared navbar</span></figcaption>
+</figure>
+
+<h2 class="level2">Live Weather Engine and City Selection</h2>
+
+<p>
+The homepage fetches weather for a default city (Kathmandu, Nepal) the moment the
+application mounts. The asynchronous logic is encapsulated in the custom hook
+<code>useWeather</code> (Figure 3), whose <code>useEffect</code> calls the Open-Meteo
+forecast API (Open-Meteo, n.d.) — a free, keyless third-party REST endpoint that returns
+temperature, apparent temperature, humidity, wind speed, pressure, and a WMO weather code
+as structured JSON. The hook depends only on primitive values (latitude, longitude, and
+unit), so the effect re-runs when, and only when, those inputs change; a cleanup flag
+discards stale responses when the user switches cities quickly, preventing state
+mismatches and render loops.
+</p>
+
+<p>
+A controlled <code>&lt;select&gt;</code> element lists seven global cities — Kathmandu,
+London, New York, Tokyo, Sydney, Paris, and Dubai — satisfying the five-city minimum.
+Changing the selection updates city state, which re-triggers the same effect and issues a
+fresh asynchronous <code>fetch()</code> request; weather codes are translated to readable
+conditions and icons in <code>src/utils/weatherCodes.js</code> and rendered by the
+reusable <code>WeatherCard</code> component.
+</p>
+
+<figure>
+  <img class="w-code" src="assets/08-code-useweather.png" alt="Source code of the useWeather hook">
+  <figcaption><span class="fignum">Figure 3</span>
+  <span class="figtitle">useWeather hook driving the asynchronous fetch lifecycle</span></figcaption>
+</figure>
+
+<h2 class="level2">Persistent User Settings (Local Storage)</h2>
+
+<p>
+A <code>SettingsContext</code> provider (Figure 4) exposes two preference toggles: a
+temperature-unit switch (Celsius vs. Fahrenheit) and a theme switch (dark vs. light
+mode), both rendered in the global navbar. Preferences are read exactly once through a
+lazy <code>useState</code> initialiser, written to <code>localStorage</code> from an
+effect keyed on the settings object, and applied to the document through the
+<code>data-theme</code> attribute so CSS custom properties switch the theme. Because
+state initialisation is lazy and every effect depends on stable primitive values, the
+storage synchronisation can never produce infinite render loops. Figure 5 shows the
+dashboard after selecting Tokyo with the Fahrenheit unit and dark theme applied;
+reloading the page restored both preferences, confirming persistence across browser
+refreshes.
+</p>
+
+<figure>
+  <img class="w-code" src="assets/09-code-settings.png" alt="Source code of SettingsContext">
+  <figcaption><span class="fignum">Figure 4</span>
+  <span class="figtitle">SettingsContext provider persisting preferences to Local Storage</span></figcaption>
+</figure>
+
+<h2 class="level2">Modular Source Architecture</h2>
+
+<p>
+The deliverable source code (<code>/src</code>) is separated by responsibility so that
+state, data synchronisation, and presentation never overlap unexpectedly:
+</p>
+
+<pre class="tree">src/
+├── main.jsx                  # Entry point: Router + SettingsProvider
+├── App.jsx                   # Route table and shared layout
+├── index.css                 # Design tokens, light/dark themes
+├── components/  Navbar.jsx, WeatherCard.jsx   # shared UI
+├── pages/       Home.jsx, About.jsx, Contact.jsx
+├── hooks/       useWeather.js                 # async data hook
+├── context/     SettingsContext.jsx           # unit/theme + storage
+├── services/    weatherApi.js                 # Open-Meteo REST client
+└── utils/       cities.js, weatherCodes.js</pre>
+
+<!-- ============================ RESULTS ============================ -->
+<h1 class="level1">Results</h1>
+
+<p>
+The application was verified end-to-end against every assignment requirement. The
+production build completed successfully with 44 modules transformed and a 177 kB
+JavaScript bundle (Figure 6). In the browser, the dashboard fetched and rendered live
+conditions for the default city on initial mount (Figure 5a); selecting any of the seven
+cities triggered a new asynchronous request returning current temperature, humidity, wind,
+pressure, and conditions, and the production preview server responded with HTTP 200 for
+both <code>/</code> and <code>/about</code>. A programmatic check after a full page reload
+confirmed the theme was still <code>"dark"</code> and the unit still Fahrenheit, proving
+preferences are seamlessly preserved across refreshes via Local Storage. No infinite
+render loops or runtime errors were observed during testing.
+</p>
+
+<figure>
+  <table class="pair">
+    <tr>
+      <td>
+        <img src="assets/01-home-light.png" alt="Homepage showing live weather for the default city">
+        <figcaption><span class="fignum">Figure 5a</span>
+        <span class="figtitle">Default city on mount</span></figcaption>
+      </td>
+      <td>
+        <img src="assets/03-home-tokyo-fahrenheit.png" alt="Homepage showing Tokyo weather in Fahrenheit and dark mode">
+        <figcaption><span class="fignum">Figure 5b</span>
+        <span class="figtitle">Tokyo, °F, dark theme</span></figcaption>
+      </td>
+    </tr>
+  </table>
+  <figcaption><span class="fignum">Figure 5</span>
+  <span class="figtitle">Live dashboard: initial mount and preference-applied city selection</span></figcaption>
+</figure>
+
+<figure>
+  <img class="w-med" src="assets/10-build-output.png" alt="Terminal output of npm run build">
+  <figcaption><span class="fignum">Figure 6</span>
+  <span class="figtitle">Production build output of <code>npm run build</code></span></figcaption>
+</figure>
+
+<!-- ============================ CONCLUSION ============================ -->
+<h1 class="level1">Conclusion</h1>
+
+<p>
+The Multi-Page Weather App successfully satisfies all stated requirements. React Router
+provides three distinct, client-side route views with a shared navbar; a
+<code>useEffect</code>-driven hook fetches live weather for a default city on mount and
+re-fetches automatically for any of seven selectable cities; and a context-based
+preference system persists temperature-unit and theme choices in Local Storage across
+refreshes. The modular <code>src/</code> architecture keeps routing, data synchronisation,
+and presentation separated, and the chosen stack (React, Vite, React Router, and the
+keyless Open-Meteo REST API) requires no API keys, so any reviewer can run the project
+with <code>npm install</code> and <code>npm run dev</code>. Future enhancements could
+include geolocation detection, multi-day forecasts, and unit tests.
+</p>
+
+<h1 class="level1">References</h1>
+
+<div class="references">
+  <p>Flanagan, D. (2020). <span class="work">JavaScript: The definitive guide</span> (7th ed.). O'Reilly Media.</p>
+  <p>Open-Meteo. (n.d.). <span class="work">Open-Meteo weather API</span>. https://open-meteo.com/</p>
+  <p>React. (n.d.). <span class="work">React &ndash; A JavaScript library for building user interfaces</span>. https://react.dev/</p>
+  <p>React Router. (n.d.). <span class="work">React Router v6 documentation</span>. https://reactrouter.com/</p>
+  <p>Vite. (n.d.). <span class="work">Vite | next generation frontend tooling</span>. https://vitejs.dev/</p>
+</div>
+
+</body>
+</html>
